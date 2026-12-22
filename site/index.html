@@ -47,7 +47,7 @@
   <img class="logo" src="/deadfin.svg" alt="Deadfin logo" width="160" height="160">
   <h1>A Jellyfin-compatible media server written in Go.</h1>
   <p class="lede">Deadfin serves the Jellyfin 12.0 API, so your Jellyfin apps connect to it as they connect to Jellyfin. The image includes its own web client, deadfin-web.</p>
-  <p class="release">Current release: <a href="https://github.com/deadfin-org/deadfin/releases/tag/{{DEADFIN_VERSION}}">{{DEADFIN_VERSION}}</a> (alpha). 0.4.0 is in development: <a href="#next">see what comes next</a>.</p>
+  <p class="release">Current release: <a href="https://github.com/deadfin-org/deadfin/releases/tag/{{DEADFIN_VERSION}}">{{DEADFIN_VERSION}}</a> (alpha). 0.5.0 is in development: <a href="#next">see what comes next</a>.</p>
   <p class="cta">
     <a class="button primary" href="#quick-start">Quick start</a>
     <a class="button" href="https://github.com/deadfin-org/deadfin">Source on GitHub</a>
@@ -157,8 +157,8 @@ services:
   <p>Deadfin is alpha software. Back up your data, expect defects, and keep your Jellyfin server around while you try it.</p>
 
   <h3>Works today</h3>
-  <p>First-run setup, sign-in and QuickConnect, library scans with TMDb, TheAudioDB and AniList metadata, browsing and search, direct play, HLS transcoding, external and embedded subtitles (including burn-in), resume and played state, playlists and collections, music, trickplay previews, and the Jellyfin importer.</p>
-  <p>Not available yet: Live TV and DVR, SyncPlay, plugins and DLNA.</p>
+  <p>First-run setup, sign-in and QuickConnect, library scans with TMDb, TheAudioDB and AniList metadata, browsing and search, direct play, HLS transcoding, external and embedded subtitles (including burn-in), resume and played state, playlists and collections, music, trickplay previews, the Jellyfin importer, Live TV from M3U tuners and XMLTV guides, and remote transcode workers.</p>
+  <p>Not available yet: DVR, SyncPlay, plugins and DLNA.</p>
 
   <h3>Clients</h3>
   <p><strong>app</strong>: the real app ran against Deadfin. <strong>QA</strong>: the Apple TV QA matrix (server checks plus a macOS AVPlayer probe). <strong>API</strong>: only the app's own requests were sent to Deadfin.</p>
@@ -168,28 +168,29 @@ services:
       <tr><th scope="col">Client</th><th scope="col">Sign-in</th><th scope="col">Browse</th><th scope="col">Direct play</th><th scope="col">Transcode</th><th scope="col">Subtitles</th></tr>
     </thead>
     <tbody>
-      <tr><th scope="row">jellyfin-web 12.0</th><td class="ok">app</td><td class="ok">app</td><td>—</td><td>—</td><td>—</td></tr>
-      <tr><th scope="row">Swiftfin (tvOS 1.4.1, native player)</th><td>—</td><td class="ok">app</td><td class="warn">app; DV profile 7</td><td class="warn">see note</td><td>QA</td></tr>
+      <tr><th scope="row">jellyfin-web 12.0</th><td class="ok">app</td><td class="ok">app</td><td class="ok">app</td><td class="ok">app</td><td class="warn">ASS app; SRT fails</td></tr>
+      <tr><th scope="row">deadfin-web 0.4.0-rc.1 (bundled)</th><td class="ok">app</td><td class="ok">app</td><td>—</td><td class="ok">app</td><td class="warn">fails</td></tr>
+      <tr><th scope="row">Swiftfin (tvOS 1.7.2, AVPlayer)</th><td class="ok">app</td><td class="ok">app</td><td class="ok">app</td><td class="ok">app</td><td>—</td></tr>
       <tr><th scope="row">Swiftfin (iOS)</th><td class="ok">API</td><td class="ok">API</td><td class="ok">API</td><td class="ok">API</td><td class="ok">API</td></tr>
-      <tr><th scope="row">Infuse 8.5.7 for Mac</th><td class="ok">app</td><td class="ok">app</td><td class="ok">app</td><td>direct-plays</td><td>—</td></tr>
+      <tr><th scope="row">Infuse 8.5.7 for Mac</th><td class="ok">app</td><td class="ok">app</td><td class="ok">app</td><td>direct-plays</td><td class="ok">ASS app</td></tr>
       <tr><th scope="row">Jellyfin for Android TV</th><td>—</td><td>—</td><td class="ok">API</td><td class="ok">API</td><td class="ok">API</td></tr>
     </tbody>
   </table>
   </div>
-  <p class="note">— means no result yet. ⚠: on Apple TV, Swiftfin's native player failed on Dolby Vision profile 7 and on a 20 Mbit/s H.264 transcode with rc.5. Fixed in v0.3.0-rc.6; the Apple TV retest is pending. Findroid, Streamyfin, Jellyfin Media Player and others have test steps in the <a href="https://github.com/deadfin-org/deadfin/blob/master/docs/alpha/client-matrix.md">full client matrix</a>. Tested a client? Open a <a href="https://github.com/deadfin-org/deadfin/issues/new?template=client-compat.yml">client compatibility report</a>.</p>
+  <p class="note">— means no result yet. Tested on v0.4.0-rc.4 and later. On Apple TV, Swiftfin plays Dolby Vision profile 7 remuxes and a 20 Mbit/s transcode. Findroid, Streamyfin, Jellyfin Media Player and others have test steps in the <a href="https://github.com/deadfin-org/deadfin/blob/master/docs/alpha/client-matrix.md">full client matrix</a>. Tested a client? Open a <a href="https://github.com/deadfin-org/deadfin/issues/new?template=client-compat.yml">client compatibility report</a>.</p>
 
   <h3>Differences from Jellyfin</h3>
   <p>Each intentional difference has an entry in <a href="https://github.com/deadfin-org/deadfin/blob/master/docs/divergences.md">divergences</a>. The plain-language version is <a href="https://github.com/deadfin-org/deadfin/blob/master/docs/alpha/known-differences.md">known differences</a>. First questions about artwork, HDR, the web client, GPUs and reverse proxies are in the <a href="https://github.com/deadfin-org/deadfin/blob/master/docs/alpha/faq.md">FAQ</a>.</p>
 
-  <h3 id="next">Next: 0.4.0</h3>
-  <p>0.4.0 is in development. It adds:</p>
+  <h3 id="next">Next: 0.5.0</h3>
+  <p>0.5.0 is in development. It adds:</p>
   <ul>
-    <li><strong>Live TV.</strong> M3U tuners, an XMLTV guide, live playback through a shared stream broker, channel lists and per-user Live TV access.</li>
-    <li><strong>Remote transcode workers.</strong> <code>deadfin worker</code> transcodes on the GPU of another host, with local fallback.</li>
-    <li><strong>Stream edge.</strong> <code>deadfin edge</code> keeps streams playing while the server restarts.</li>
-    <li><strong>Server replicas.</strong> Two or more server processes share one PostgreSQL database and hand over play sessions during a rolling update.</li>
+    <li><strong>Jellyfin 12.4.</strong> The API that current Jellyfin apps expect.</li>
+    <li><strong>Dolby Vision on Apple TV.</strong> Profile 7 converts to profile 8.1 on remux, so an Apple TV plays UHD Blu-ray rips in Dolby Vision.</li>
+    <li><strong>Import from Emby Server.</strong> Users, watch state, playlists, collections and libraries.</li>
+    <li><strong>Artwork.</strong> Artist images for music, and EPUB covers for books.</li>
   </ul>
-  <p>DVR and SyncPlay are on the <a href="https://github.com/deadfin-org/deadfin/blob/master/ROADMAP.md">roadmap</a>.</p>
+  <p>DVR, Xtream tuners and SyncPlay are on the <a href="https://github.com/deadfin-org/deadfin/blob/master/ROADMAP.md">roadmap</a>.</p>
 </section>
 
 <section id="links">

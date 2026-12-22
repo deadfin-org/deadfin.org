@@ -14,12 +14,16 @@ web_version=${DEADFIN_WEB_VERSION:-$(gh api -H 'Accept: application/vnd.github.r
   "repos/$repo/contents/Dockerfile?ref=$version" |
   sed -n 's|^ARG DEADFIN_WEB_IMAGE=ghcr.io/deadfin-org/deadfin-web:\(v[^@]*\)@.*|\1|p')}
 
-for v in "$version" "$web_version"; do
-  if ! printf '%s\n' "$v" | grep -qE '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
-    echo "not a release tag: '$v'"
-    exit 1
-  fi
-done
+# The deadfin tag is a release. The deadfin-web tag that it bundles can be a
+# release candidate: v0.4.0 bundles deadfin-web v0.4.0-rc.1.
+if ! printf '%s\n' "$version" | grep -qE '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+  echo "not a release tag: '$version'"
+  exit 1
+fi
+if ! printf '%s\n' "$web_version" | grep -qE '^v[0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?$'; then
+  echo "not a deadfin-web release or release-candidate tag: '$web_version'"
+  exit 1
+fi
 
 rm -rf _site
 cp -R site _site
